@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Casdoor Login</title>
+</head>
+<body>
+
+<h1><b>Casdoor Login (Token in Cookie)</b></h1>
+
+<p id="status">Not logged in</p>
+<button onclick="login()">Login with Casdoor</button>
+<button onclick="getUserInfo()">Get User Info</button>
+<pre id="userInfo"></pre>
+
+<script>
+    function login() {
+        window.location.href = "/login";
+    }
+
+    async function checkLoginStatus() {
+        try {
+            const response = await fetch("/user-info");
+
+            if (response.status === 200) {
+                document.getElementById("status").innerText = "Already logged in!";
+            } else {
+                document.getElementById("status").innerText = "Not logged in";
+            }
+        } catch {
+            document.getElementById("status").innerText = "Not logged in";
+        }
+    }
+
+    async function getUserInfo() {
+        const response = await fetch("/user-info");
+
+        if (response.status === 401) {
+            document.getElementById("status").innerText = "Not logged in";
+            document.getElementById("userInfo").innerText = "";
+            return;
+        }
+
+        const data = await response.json();
+
+        document.getElementById("status").innerText = "Already logged in!";
+
+        document.getElementById("userInfo").innerText =
+            JSON.stringify(data, null, 2);
+    }
+    window.onload = checkLoginStatus;
+</script>
+
+</body>
+</html>

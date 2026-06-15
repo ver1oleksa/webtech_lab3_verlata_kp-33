@@ -1,4 +1,4 @@
-package org.example.webtech_lab_verlata_kp33;
+package org.example.webtech_lab3_verlata_kp33;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
